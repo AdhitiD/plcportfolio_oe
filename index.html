@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PLC Sorting System | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0e1117;
+    --paper: #f5f3ef;
+    --accent: #c84b31;
+    --accent2: #1a6b5e;
+    --muted: #6b6860;
+    --rule: #d9d5ce;
+    --card: #ffffff;
+    --tag-bg: #eae7e1;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.7; }
+
+  /* HERO */
+  .hero { background: var(--ink); color: var(--paper); padding: 90px 40px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); }
+  .hero::after { content: ''; position: absolute; bottom: 20px; left: -40px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(200,75,49,0.25); }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5vw, 58px); line-height: 1.1; margin-bottom: 18px; font-weight: 400; }
+  .hero h1 em { font-style: italic; color: #b8d4c8; }
+  .hero-sub { font-size: 17px; color: rgba(245,243,239,0.68); max-width: 620px; margin-bottom: 40px; font-weight: 300; line-height: 1.7; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 32px; }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,243,239,0.4); }
+  .meta-value { font-size: 14px; font-weight: 500; color: var(--paper); }
+
+  /* SECTION RULE */
+  .section-rule { display: flex; align-items: center; gap: 16px; padding: 56px 40px 0; max-width: 960px; margin: 0 auto; }
+  .section-rule span { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .section-rule hr { flex: 1; border: none; border-top: 1px solid var(--rule); }
+
+  /* CONTAINER */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+
+  /* ABSTRACT */
+  .abstract { margin: 36px auto 0; max-width: 960px; padding: 0 40px; }
+  .abstract-box { border-left: 3px solid var(--accent); padding: 28px 32px; background: var(--card); border-radius: 0 8px 8px 0; box-shadow: 0 2px 12px rgba(14,17,23,0.06); }
+  .abstract-box p { font-size: 15.5px; color: #2c2c2c; line-height: 1.8; margin-bottom: 14px; }
+  .abstract-box p:last-of-type { margin-bottom: 16px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .kw { background: var(--tag-bg); border-radius: 4px; padding: 3px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* SEC TITLE */
+  .sec-title { font-family: 'DM Serif Display', serif; font-size: 30px; font-weight: 400; margin-top: 36px; margin-bottom: 8px; }
+  .sec-sub { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .sec-body { font-size: 15px; color: #2c2c2c; line-height: 1.8; margin-top: 20px; }
+  .sec-body p { margin-bottom: 16px; }
+
+  /* PROBLEM */
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  @media (max-width: 600px) { .problem-grid { grid-template-columns: 1fr; } }
+  .problem-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start; transition: box-shadow 0.2s; }
+  .problem-card:hover { box-shadow: 0 4px 18px rgba(14,17,23,0.09); }
+  .p-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--rule); line-height: 1; min-width: 28px; padding-top: 2px; }
+  .p-text { font-size: 14.5px; color: #3a3a3a; line-height: 1.65; }
+
+  /* LITERATURE */
+  .lit-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .lit-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; }
+  .lit-ref { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 6px; }
+  .lit-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .lit-body { font-size: 14px; color: #3a3a3a; line-height: 1.65; }
+
+  /* ARCH TABLE */
+  .arch-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 14.5px; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(14,17,23,0.06); }
+  .arch-table thead tr { background: var(--ink); color: var(--paper); }
+  .arch-table thead th { text-align: left; padding: 14px 20px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; }
+  .arch-table tbody tr { border-bottom: 1px solid var(--rule); }
+  .arch-table tbody tr:last-child { border-bottom: none; }
+  .arch-table tbody tr:hover { background: #f9f8f5; }
+  .arch-table td { padding: 14px 20px; color: #2c2c2c; line-height: 1.6; }
+  .arch-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--accent2); white-space: nowrap; }
+
+  /* FLOW STEPS */
+  .flow-steps { display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
+  .flow-step { display: flex; gap: 20px; align-items: flex-start; }
+  .flow-line { display: flex; flex-direction: column; align-items: center; }
+  .flow-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .flow-connector { width: 2px; background: var(--rule); flex: 1; min-height: 32px; }
+  .flow-step:last-child .flow-connector { display: none; }
+  .flow-content { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; flex: 1; }
+  .flow-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .flow-content p { font-size: 14px; color: #3a3a3a; line-height: 1.6; }
+
+  /* SCENARIOS */
+  .scenario-list { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .scenario { background: var(--card); border-radius: 8px; border: 1px solid var(--rule); padding: 24px 26px; display: grid; grid-template-columns: auto 1fr; gap: 0 20px; }
+  .sc-badge { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .sc-badge.metal { background: #e8f4f0; color: var(--accent2); }
+  .sc-badge.nonmetal { background: #fdf0ed; color: var(--accent); }
+  .sc-badge.estop { background: #fff3cd; color: #856404; }
+  .sc-name { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+  .sc-detail { font-size: 14.5px; color: #3a3a3a; line-height: 1.7; }
+  .sc-tag { display: inline-block; margin-top: 10px; background: var(--tag-bg); border-radius: 4px; padding: 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* HMI */
+  .hmi-screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  @media (max-width: 640px) { .hmi-screens { grid-template-columns: 1fr 1fr; } }
+  .hmi-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 20px; transition: border-color 0.2s; }
+  .hmi-card:hover { border-color: var(--accent2); }
+  .hmi-icon { font-size: 30px; margin-bottom: 12px; }
+  .hmi-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .hmi-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* TESTING PHASES */
+  .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  @media (max-width: 640px) { .phase-grid { grid-template-columns: 1fr; } }
+  .phase-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 20px; }
+  .phase-num { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--rule); line-height: 1; margin-bottom: 10px; }
+  .phase-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+  .phase-body { font-size: 13.5px; color: #3a3a3a; line-height: 1.65; }
+
+  /* RESULTS */
+  .results-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 28px; }
+  @media (max-width: 640px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+  .result-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 14px; text-align: center; }
+  .r-param { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+  .r-manual { font-size: 11px; background: #f0ede8; border-radius: 4px; padding: 4px 8px; margin-bottom: 6px; color: #777; }
+  .r-auto { font-size: 13px; background: #e4f2ec; border-radius: 4px; padding: 5px 8px; font-weight: 600; color: var(--accent2); }
+
+  /* ADV LIM */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  .adv-box { background: #e8f4f0; border-radius: 8px; padding: 24px; }
+  .lim-box { background: #fdf0ed; border-radius: 8px; padding: 24px; }
+  .box-title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .box-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .box-list li { font-size: 14px; line-height: 1.6; color: #2c2c2c; padding-left: 18px; position: relative; }
+  .box-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent2); font-size: 12px; top: 2px; }
+  .lim-box .box-list li::before { color: var(--accent); }
+
+  /* FUTURE */
+  .future-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 14.5px; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(14,17,23,0.06); }
+  .future-table thead tr { background: var(--accent2); color: white; }
+  .future-table thead th { text-align: left; padding: 14px 20px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; }
+  .future-table tbody tr { border-bottom: 1px solid var(--rule); }
+  .future-table tbody tr:last-child { border-bottom: none; }
+  .future-table tbody tr:hover { background: #f9f8f5; }
+  .future-table td { padding: 14px 20px; color: #2c2c2c; line-height: 1.6; vertical-align: top; }
+  .future-table td:first-child { font-weight: 600; font-size: 14px; color: var(--ink); white-space: nowrap; }
+
+  /* TEAM */
+  .team-grid { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .team-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 22px; display: flex; align-items: center; gap: 16px; min-width: 220px; }
+  .team-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 16px; flex-shrink: 0; }
+  .team-name { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .team-usn { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* REFERENCES */
+  .ref-list { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .ref-item { font-size: 13.5px; color: #3a3a3a; padding: 12px 18px; border-left: 2px solid var(--rule); line-height: 1.6; }
+  .ref-item span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-right: 10px; }
+
+  /* FOOTER */
+  .footer { background: var(--ink); color: rgba(245,243,239,0.5); text-align: center; padding: 40px 40px; margin-top: 80px; font-size: 13px; line-height: 1.8; }
+  .footer strong { color: var(--paper); }
+
+  section { padding-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Project Portfolio &nbsp;·&nbsp; Automation &amp; Robotics Engineering &nbsp;·&nbsp; KLE Technological University</p>
+    <h1>PLC-Based Intelligent<br><em>Industrial Sorting System</em></h1>
+    <p class="hero-sub">A fully integrated conveyor automation system combining Programmable Logic Control, multi-sensor detection, pneumatic actuation, and Human–Machine Interface monitoring for smart manufacturing applications aligned with Industry 4.0.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Institution</span>
+        <span class="meta-value">KLE Technological University</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Department</span>
+        <span class="meta-value">Automation &amp; Robotics Engineering</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Controller</span>
+        <span class="meta-value">Siemens S7 Series PLC</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Sorting Accuracy</span>
+        <span class="meta-value">96% (vs 78% manual)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Classification</span>
+        <span class="meta-value">Metallic / Non-Metallic</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABSTRACT -->
+<div class="section-rule"><hr/><span>Abstract</span><hr/></div>
+<div class="abstract">
+  <div class="abstract-box">
+    <p>Today's manufacturing landscape is defined by a relentless push toward greater output, fewer defects, and lower operating costs. Sorting — the task of classifying products by size, material, shape, or other attributes — sits at the heart of this challenge, and purely human-driven methods consistently fall short due to fatigue, inconsistency, and physical limitations.</p>
+    <p>This report describes the design and practical realisation of a Programmable Logic Controller (PLC)-based sorting system that brings conveyor automation and a Human–Machine Interface (HMI) together under a single, coherent control architecture. The system draws on a combination of infrared and inductive proximity sensors to detect and identify objects, while a ladder-logic program directs pneumatic actuators to route each object to the correct destination bin.</p>
+    <p>Testing across a range of operating conditions confirmed measurable improvements in both throughput and classification accuracy compared to manual methods. The modular, open-ended architecture supports Industry 4.0 connectivity and future extension to applications in manufacturing, logistics, food processing, pharmaceutical handling, and waste recycling.</p>
+    <div class="keywords">
+      <span class="kw">PLC</span>
+      <span class="kw">Industrial Automation</span>
+      <span class="kw">Conveyor System</span>
+      <span class="kw">Sorting Mechanism</span>
+      <span class="kw">HMI</span>
+      <span class="kw">Ladder Logic</span>
+      <span class="kw">Pneumatic Actuation</span>
+      <span class="kw">Industry 4.0</span>
+      <span class="kw">Smart Manufacturing</span>
+      <span class="kw">Siemens S7</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM STATEMENT -->
+<div class="section-rule"><hr/><span>01 — Problem Statement</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Why Manual Sorting Fails at Scale</p>
+  <p class="sec-sub">Structural weaknesses that become harder to ignore as production scales up</p>
+  <div class="sec-body">
+    <p>Despite decades of technological progress, a large number of manufacturing and logistics facilities still depend on people to sort products by hand. For low-volume, low-speed operations this may be acceptable. But as production targets rise, the structural weaknesses of manual sorting become impossible to ignore — and increasingly costly to tolerate.</p>
+    <p>The core issue is that human performance is inherently variable. Workers tire, lose concentration, and make errors at rates that climb sharply as shift length increases or line speed goes up. These are not problems that training or supervision can fully solve — they are fundamental limitations of human cognition and physiology operating in a high-repetition industrial environment.</p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <span class="p-num">01</span>
+      <span class="p-text">Classification accuracy degrades significantly when workers grow fatigued or face high-speed production lines. Error rates increase as shifts progress, leading to costly quality escapes that are hard to trace.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">02</span>
+      <span class="p-text">Cycle times are constrained by human reaction speeds rather than by mechanical limits. Even highly trained operators cannot match the response times of electronic sensors and pneumatic actuators.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">03</span>
+      <span class="p-text">Repetitive-task errors introduce quality escapes that are difficult to trace and correct downstream. Misclassified products can cause significant rework costs and customer returns.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">04</span>
+      <span class="p-text">Labour costs accumulate around the clock in continuous-production environments. Multi-shift staffing for sorting stations represents a major recurring operational expense that automation can eliminate.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">05</span>
+      <span class="p-text">Overall plant throughput is effectively capped by the slowest human station. Bottlenecks at manual sorting points limit the output of the entire production line regardless of upstream capacity.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">06</span>
+      <span class="p-text">Supervisors have no reliable real-time window into sorting performance. Without live data, it is impossible to detect degrading accuracy, building backlogs, or equipment faults until they cause visible disruption.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">07</span>
+      <span class="p-text">Operators working near moving machinery or hazardous materials face avoidable safety risks. Keeping personnel out of the active sort zone through automation directly improves workplace safety metrics.</span>
+    </div>
+    <div class="problem-card">
+      <span class="p-num">08</span>
+      <span class="p-text">Manual systems cannot scale without proportional increases in headcount. Automated systems, by contrast, can handle higher volumes simply by increasing belt speed within the mechanical design envelope.</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="section-rule"><hr/><span>02 — Introduction</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Background &amp; Motivation</p>
+  <p class="sec-sub">From relay logic to intelligent industrial control</p>
+  <div class="sec-body">
+    <p>Automation has reshaped the factory floor over the past several decades, and the pace of that transformation has accelerated sharply as sensing, computing, and communication technologies matured. Early industrial control systems relied on banks of electromechanical relays wired together to implement fixed logic. These systems were difficult to modify, prone to contact failures, and offered no diagnostic capability. The introduction of Programmable Logic Controllers in the late 1960s changed this fundamentally.</p>
+    <p>PLCs brought programmability to industrial control — allowing the same physical hardware to implement different control strategies simply by changing the program. Equally important, they were engineered from the outset for industrial environments: sealed enclosures, wide operating temperature ranges, tolerance of electrical noise and vibration, and a deterministic scan-cycle architecture that guarantees inputs are read and outputs are updated on a fixed, predictable schedule.</p>
+    <p>Sorting occupies a prominent place in the automation story. Whether the job involves separating metallic from non-metallic components, routing pharmaceutical vials by fill level, or diverting recyclables by material type, the underlying challenge is the same: objects must be identified and physically redirected, accurately and quickly, for hours or days without interruption. Manual methods struggle as throughput targets rise — response times slow, error rates creep up, and staffing costs become difficult to justify.</p>
+    <p>Human–Machine Interface systems add the critical human layer to automated plants: turning raw I/O states and register values into a graphical representation any trained operator can interpret at a glance. Faults announce themselves as on-screen alarms, production counts are visible without opening a laptop, and the result is a system that is both capable of running unsupervised and easy to oversee when human attention is warranted. The combination of PLC control logic and HMI visibility represents the current standard for industrial automation deployments worldwide.</p>
+    <p>This project brings together a Siemens S7 PLC, infrared and inductive proximity sensors, pneumatic actuators, a motorised conveyor belt, and an HMI touchscreen to create a complete, laboratory-validated sorting system. The design addresses the core limitations of manual sorting and provides a platform for future expansion toward full Industry 4.0 integration.</p>
+  </div>
+</div>
+
+<!-- LITERATURE SURVEY -->
+<div class="section-rule"><hr/><span>03 — Literature Survey</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Prior Work &amp; Research Context</p>
+  <p class="sec-sub">Key studies that informed the design and validated the approach</p>
+  <div class="sec-body">
+    <p>A review of existing literature reveals a clear progression from simple single-parameter sorting systems toward multi-sensor, networked, and vision-integrated platforms. The studies below represent the most directly relevant prior work and highlight both the achievements and limitations that this project addresses.</p>
+  </div>
+  <div class="lit-grid">
+    <div class="lit-card">
+      <div class="lit-ref">[1] Shingvi et al. — TIJER, 2023</div>
+      <div class="lit-title">Sorting Machine Using PLC</div>
+      <div class="lit-body">Demonstrated that PLC-based conveyor sorting can reduce sorting time by up to 40% compared to manual methods while improving classification consistency. The study highlighted the critical importance of sensor placement geometry and inter-object timing for reliable operation at higher belt speeds. Their single-sensor design served as a baseline comparison for the present multi-sensor architecture.</div>
+    </div>
+    <div class="lit-card">
+      <div class="lit-ref">[2] Aruna &amp; Beena S. — IJERA, 2015</div>
+      <div class="lit-title">Automatic Conveyor System with In-Process Sorting Using PLC and HMI</div>
+      <div class="lit-body">Pioneered the integration of HMI technology with PLC-based sorting to provide operators with real-time system visibility. Their research demonstrated that HMI-equipped systems allow operators to identify and respond to faults significantly faster than systems without operator interfaces, reducing downtime and improving overall equipment effectiveness. This work directly motivated the HMI design in the present system.</div>
+    </div>
+    <div class="lit-card">
+      <div class="lit-ref">[3] Jamaludin et al. — Procedia Manufacturing</div>
+      <div class="lit-title">Model Design and Simulation of Automatic Sorting Machine Using Proximity Sensor</div>
+      <div class="lit-body">Provided detailed analysis of inductive proximity sensor behaviour in conveyor-based sorting applications, including the effects of object geometry, belt speed, and sensor mounting angle on detection reliability. Their simulation-first methodology informed the sensor positioning strategy used in the present prototype, particularly the two-checkpoint sequential detection approach.</div>
+    </div>
+    <div class="lit-card">
+      <div class="lit-ref">[4] Lee, Bagheri &amp; Kao — Manufacturing Letters, 2015</div>
+      <div class="lit-title">Cyber-Physical Systems Architecture for Industry 4.0</div>
+      <div class="lit-body">Established the conceptual framework for connecting industrial control systems to cloud platforms through the 5C architecture (Connection, Conversion, Cyber, Cognition, Configuration). This work defines the theoretical foundation for the IoT connectivity and predictive maintenance extensions identified in the future scope of the present project.</div>
+    </div>
+    <div class="lit-card">
+      <div class="lit-ref">[5] Lu — Journal of Industrial Information Integration, 2017</div>
+      <div class="lit-title">Industry 4.0: A Survey on Technologies, Applications and Open Research Issues</div>
+      <div class="lit-body">Comprehensive survey of the technologies underpinning Industry 4.0 — IoT, cyber-physical systems, big data analytics, cloud computing, and autonomous robots. Identified smart manufacturing and intelligent sorting as high-priority application areas. The modular architecture of the present system was designed with these connectivity requirements explicitly in mind.</div>
+    </div>
+    <div class="lit-card">
+      <div class="lit-ref">[6] Tao &amp; Zhang — IEEE Access, 2019</div>
+      <div class="lit-title">Digital Twin Driven Smart Manufacturing</div>
+      <div class="lit-body">Demonstrated how digital twin technology can be used to create virtual replicas of physical manufacturing systems for simulation, optimisation, and predictive maintenance. The data logging capabilities built into the present HMI design provide the foundation for future digital twin integration by capturing the sensor activation and actuator cycle data that a twin model would require.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM ARCHITECTURE -->
+<div class="section-rule"><hr/><span>04 — System Architecture &amp; Components</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Layered Control Architecture</p>
+  <p class="sec-sub">Sensing → Decision-Making → Actuation → Supervision</p>
+  <div class="sec-body">
+    <p>The sorting system is built around a layered control model in which sensing, decision-making, actuation, and supervision are handled by distinct but tightly coupled subsystems. Objects travel along a motorised conveyor belt and pass through a detection zone where sensors gather information about each item. Those signals feed continuously into the PLC, which evaluates them against programmed criteria on every scan cycle. When a sort decision is reached, the PLC issues an output command that fires the appropriate pneumatic actuator, directing the object into the correct bin. The HMI simultaneously displays the current system state to the operator.</p>
+    <p>The physical layout is designed to ensure that by the time any object reaches the pneumatic diverter, the PLC has already completed its classification decision. This is achieved through the sequential two-checkpoint arrangement described below, which provides a timing margin that remains safe even at the maximum tested belt speed.</p>
+  </div>
+  <table class="arch-table">
+    <thead>
+      <tr><th>Component</th><th>Specification</th><th>Role in System</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PLC (Siemens S7)</td><td>S7-1200 / S7-300 Series</td><td>Central control processor; executes ladder logic program; coordinates all digital I/O on a fixed scan cycle</td></tr>
+      <tr><td>Conveyor Belt</td><td>DC motor, adjustable speed</td><td>Transports objects at controlled speed through the detection zone and on to the divert point</td></tr>
+      <tr><td>IR Sensor</td><td>Photoelectric, diffuse type</td><td>Detects object presence at defined positions along the belt; triggers the sort timer on each detection event</td></tr>
+      <tr><td>Inductive Proximity Sensor</td><td>M18 cylindrical, NPN output</td><td>Discriminates metallic from non-metallic objects; generates HIGH signal for conductive materials within sensing range</td></tr>
+      <tr><td>RGB Colour Sensor</td><td>Digital output, 3-channel</td><td>Identifies object colour for extended sort categories; provides Red, Green, Blue classification signals to PLC</td></tr>
+      <tr><td>Pneumatic Cylinder</td><td>Double-acting, solenoid valve</td><td>Physically diverts objects into designated sort bins on PLC command; retracts on timer expiry</td></tr>
+      <tr><td>HMI Touchscreen</td><td>7" colour display</td><td>Displays live process data, alarm banners, and I/O states; accepts operator start/stop and parameter commands</td></tr>
+      <tr><td>Relay Module</td><td>24V DC coil, 10A contacts</td><td>Bridges low-current PLC output signals to the higher-current motor and solenoid valve circuits</td></tr>
+      <tr><td>DC Motor Drive</td><td>PWM speed control</td><td>Powers conveyor belt at a configurable, stable speed without imposing load on PLC output circuits</td></tr>
+      <tr><td>Power Supply</td><td>230V AC → 24V DC</td><td>Provides regulated 24V DC to PLC, sensors, solenoid valves, and HMI panel</td></tr>
+    </tbody>
+  </table>
+
+  <p class="sec-title" style="margin-top:40px;">System Operation Flow</p>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>1. Object Input</h4><p>Objects are placed on the conveyor belt manually or by an upstream process. The belt motor runs continuously at the set speed, transporting items toward the detection zone.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>2. Checkpoint 1 — IR Detection</h4><p>The infrared sensor detects the leading edge of the object, confirming its presence and starting the sort timer. This event triggers the PLC to begin its classification sequence.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>3. Checkpoint 2 — Material Identification</h4><p>The inductive proximity sensor reads the object as it passes through the second detection zone. A HIGH signal indicates metal; LOW indicates non-metallic material. This result is latched in the PLC memory for the current object.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>4. PLC Decision Making</h4><p>The ladder logic program evaluates the sensor inputs against the programmed sort criteria on every scan cycle. The classification decision is complete before the object reaches the divert point, ensuring zero-delay actuation.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>5. Actuator Activation</h4><p>The PLC energises the appropriate solenoid valve, extending the corresponding pneumatic cylinder precisely as the object arrives at the divert point. The object is deflected cleanly into the designated bin.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>6. Retract &amp; Reset</h4><p>After the preset timer expires, the solenoid de-energises and the cylinder retracts fully before the next object arrives. The sort counter increments and the HMI display updates to reflect the new totals.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+      <div class="flow-content"><h4>7. HMI Monitoring &amp; Display</h4><p>Throughout the entire process, the HMI displays live sensor states, actuator positions, sort counts, belt status, and any active alarm conditions — giving the operator complete system visibility at all times.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- LADDER LOGIC -->
+<div class="section-rule"><hr/><span>05 — PLC Ladder Logic Design</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Control Program &amp; Operating Scenarios</p>
+  <p class="sec-sub">Three primary scenarios executed on a fixed deterministic scan cycle</p>
+  <div class="sec-body">
+    <p>Ladder logic was chosen as the programming language because it aligns with the way industrial electricians and technicians think about relay-based control. Contacts represent conditions (inputs that must be TRUE), coils represent actions (outputs to be energised), and the visual layout makes it straightforward to trace the cause-and-effect chain from any sensor input to its corresponding actuator output. This makes the program easy to commission, troubleshoot, and hand over to plant maintenance staff.</p>
+    <p>The PLC scan cycle — input read, program execute, output write, diagnostics — runs on a fixed period short enough that no object travelling at the design belt speed can pass through a detection zone without being captured. Signal debounce and sensor conditioning logic is built into the program to prevent spurious actuations caused by vibration, electrical noise, or momentary sensor contamination. Each sort event is logged with a timestamp accessible through the HMI fault history screen.</p>
+  </div>
+  <div class="scenario-list">
+    <div class="scenario">
+      <div class="sc-badge metal">MTL</div>
+      <div>
+        <div class="sc-name">Scenario 1 — Metallic Object Detection</div>
+        <div class="sc-detail">When the IR sensor detects an object AND the inductive proximity sensor simultaneously confirms a metallic material (HIGH signal), the PLC activates Solenoid A. The connected pneumatic cylinder extends and deflects the object into the metallic collection bin. A preset on-delay timer (TON) controls the solenoid energisation duration — after the timer expires, Solenoid A de-energises and the cylinder retracts under spring return or double-acting pneumatic pressure. The system is then ready for the next object. A metallic sort counter on the HMI increments with each successful deflection.</div>
+        <span class="sc-tag">IR HIGH + PROX HIGH → Solenoid A → Metallic Bin</span>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="sc-badge nonmetal">NM</div>
+      <div>
+        <div class="sc-name">Scenario 2 — Non-Metallic Object Detection</div>
+        <div class="sc-detail">If the IR sensor detects an object but the proximity sensor does NOT detect metal (LOW signal), the PLC activates Solenoid B. The corresponding pneumatic actuator extends and diverts the object into the non-metallic collection bin. As with Scenario 1, a TON timer controls the actuation duration, and the cylinder retracts on timer expiry. The non-metallic sort counter on the HMI increments accordingly. Objects that trigger the IR sensor but produce ambiguous proximity readings are flagged as "uncertain" and directed to a third reject bin if one is configured.</div>
+        <span class="sc-tag">IR HIGH + PROX LOW → Solenoid B → Non-Metallic Bin</span>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="sc-badge estop">E</div>
+      <div>
+        <div class="sc-name">Scenario 3 — Emergency Stop Operation</div>
+        <div class="sc-detail">When the emergency stop pushbutton is pressed, a normally-closed (NC) contact in the PLC input circuit opens, immediately cutting power to the motor contactor coil and de-energising all solenoid valve outputs within a single scan cycle — typically less than 10 milliseconds. An alarm banner appears on the HMI screen with the timestamp of activation and a descriptive fault message. All sort counters are frozen at their current values. The system enters a locked state: the conveyor cannot restart and solenoids cannot be energised until the E-Stop button is physically released AND the operator presses the RESET button on the HMI to acknowledge the alarm. This two-step recovery procedure prevents inadvertent restart after an emergency stop event.</div>
+        <span class="sc-tag">E-Stop Pressed → Motor OFF · All Solenoids OFF · HMI Alarm · Manual Reset Required</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HMI -->
+<div class="section-rule"><hr/><span>06 — Human–Machine Interface</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Operator Interface &amp; Monitoring</p>
+  <p class="sec-sub">Live system visibility and control without PLC programming access</p>
+  <div class="sec-body">
+    <p>The HMI serves two purposes that are most effective when unified: it gives operators a live picture of what the system is doing, and it gives them the means to intervene without needing access to the PLC programming environment. The screen layout was designed to present the most time-critical information — system status and active alarms — in the most prominent positions, while less frequently needed information such as fault history and parameter adjustment is accessible through secondary screens.</p>
+    <p>The HMI communicates with the PLC via a dedicated industrial protocol link, reading input and output register values directly from the PLC memory on every display update cycle. This means the HMI is always showing the true current state of the system rather than a delayed or sampled representation. When a sensor fails or a solenoid valve sticks, the change in the corresponding PLC register is reflected on the HMI display within milliseconds.</p>
+  </div>
+  <div class="hmi-screens">
+    <div class="hmi-card">
+      <div class="hmi-icon">🖥️</div>
+      <div class="hmi-label">Main Screen</div>
+      <div class="hmi-desc">Conveyor schematic with colour-coded sensor and actuator indicators. Live per-category object counts for the current production run. Belt running/stopped status and speed indicator.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">▶️</div>
+      <div class="hmi-label">Belt Control</div>
+      <div class="hmi-desc">Start and stop the conveyor with a single button press. Speed adjustment slider allows throughput optimisation without stopping the line or accessing PLC parameters directly.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">🔢</div>
+      <div class="hmi-label">Live Object Counting</div>
+      <div class="hmi-desc">Real-time incremental counters for metallic objects, non-metallic objects, and total objects processed. Counters can be reset at shift changeover without stopping the system.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">🚨</div>
+      <div class="hmi-label">Alarm Display</div>
+      <div class="hmi-desc">Active alarm banners with descriptive fault messages, fault codes, and timestamps. Alarms are colour-coded by severity. Critical alarms (E-Stop, sensor failure) require explicit acknowledgement before the system can restart.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">📋</div>
+      <div class="hmi-label">Fault History Log</div>
+      <div class="hmi-desc">Timestamped record of every alarm event with fault code, description, time of activation, and time of acknowledgement. Supports root-cause analysis and recurring-problem identification by maintenance teams.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">📡</div>
+      <div class="hmi-label">Sensor Status</div>
+      <div class="hmi-desc">Real-time I/O state indicators for all connected sensors and actuators, displayed as colour-coded tiles. Allows operators to immediately identify which sensor is reporting an unexpected state without using PLC diagnostic tools.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">🔧</div>
+      <div class="hmi-label">Manual Override</div>
+      <div class="hmi-desc">Supervisor-access screen for individually commanding pneumatic actuators during maintenance and commissioning. Allows cylinders to be extended and retracted independently to verify mechanical operation without running the full sort cycle.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">⚙️</div>
+      <div class="hmi-label">Parameters Screen</div>
+      <div class="hmi-desc">Password-protected access to belt speed setpoints, sort timing windows, sensor debounce thresholds, and alarm limits. Changes take effect immediately without stopping the line or downloading a new PLC program.</div>
+    </div>
+    <div class="hmi-card">
+      <div class="hmi-icon">📊</div>
+      <div class="hmi-label">Production Data</div>
+      <div class="hmi-desc">Shift totals, daily totals, and sort ratio (metallic vs non-metallic percentage) displayed as numeric and graphical formats. Data can be exported via USB or network connection for reporting purposes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIMENTAL SETUP -->
+<div class="section-rule"><hr/><span>07 — Experimental Setup &amp; Testing</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Laboratory Prototype &amp; Test Methodology</p>
+  <p class="sec-sub">Three-phase validation across sensor reliability, actuator timing, and fault response</p>
+  <div class="sec-body">
+    <p>A laboratory-scale prototype was assembled to validate the control logic and measure system performance under realistic conditions. The conveyor belt was sized to accept objects up to approximately 150 mm in the longest dimension, and belt speed was set at a nominal value representative of light industrial sorting applications. A variety of metallic and non-metallic test objects were used to exercise both sort paths and explore edge cases.</p>
+    <p>Test objects included: steel bolts (M8, M10, M12), aluminium discs of varying thickness, stainless steel washers, thin metallic foils, plastic blocks (ABS and PVC), wooden cubes, composite objects containing embedded metal inserts, and rubber pads. This range was selected to include clear-cut cases for both sort categories as well as deliberate edge cases intended to probe the limits of the proximity sensor's discrimination capability.</p>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-num">01</div>
+      <div class="phase-title">Sensor Reliability Testing</div>
+      <div class="phase-body">Detection accuracy was checked across the full range of test objects and materials. Objects were placed at different lateral positions on the belt to assess edge cases where the object might partially miss the sensor beam. Sensor mounting height and angle were adjusted iteratively until reliable detection was achieved for all object geometries within the design size range. The IR sensor threshold was calibrated to prevent false triggers from belt surface reflections.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">02</div>
+      <div class="phase-title">Actuator Timing Verification</div>
+      <div class="phase-body">The response time between object detection and actuator engagement was measured using a stopwatch and high-speed camera at multiple belt speeds. This test confirmed that the pneumatic cylinders could extend fully and retract completely before the next object reached the divert point, even at the maximum tested belt speed. The timing margin was measured and recorded for all speed settings to establish safe operating bounds. Timer values in the PLC program were fine-tuned based on these measurements.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">03</div>
+      <div class="phase-title">Fault Scenario Testing</div>
+      <div class="phase-body">Various fault conditions were deliberately introduced to verify safe system response and correct HMI alarm generation. Faults tested included: IR sensor disconnection, proximity sensor disconnection, solenoid valve failure (stuck open and stuck closed), emergency stop button activation at different points in the sort cycle, and power interruption during active sort. In every case, the PLC responded within one scan cycle and the HMI displayed the correct alarm message with an accurate fault code and timestamp.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="section-rule"><hr/><span>08 — Results &amp; Discussion</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Performance Outcomes</p>
+  <p class="sec-sub">Measured results across all test conditions compared to manual baseline</p>
+  <div class="sec-body">
+    <p>Across all test runs, the system correctly classified objects with a sorting accuracy that substantially exceeded what could be achieved manually, particularly at higher belt speeds where human reaction time becomes a fundamental limiting factor. The automated system maintained consistent performance throughout extended test runs, showing none of the accuracy degradation over time that characterises manual sorting as fatigue sets in.</p>
+  </div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="r-param">Sorting Accuracy</div>
+      <div class="r-manual">Manual: 78%</div>
+      <div class="r-auto">Auto: 96%</div>
+    </div>
+    <div class="result-card">
+      <div class="r-param">Production Speed</div>
+      <div class="r-manual">Manual: Moderate</div>
+      <div class="r-auto">Auto: High</div>
+    </div>
+    <div class="result-card">
+      <div class="r-param">Human Intervention</div>
+      <div class="r-manual">Manual: High</div>
+      <div class="r-auto">Auto: Low</div>
+    </div>
+    <div class="result-card">
+      <div class="r-param">Operational Safety</div>
+      <div class="r-manual">Manual: Moderate</div>
+      <div class="r-auto">Auto: High</div>
+    </div>
+    <div class="result-card">
+      <div class="r-param">Monitoring</div>
+      <div class="r-manual">Manual: Limited</div>
+      <div class="r-auto">Auto: Real-Time</div>
+    </div>
+  </div>
+  <div class="sec-body" style="margin-top:28px;">
+    <p><strong>Classification accuracy:</strong> No misclassifications were observed for clearly metallic objects (steel bolts, aluminium discs, stainless washers) or clearly non-metallic objects (plastic blocks, wooden cubes, rubber pads). A small number of borderline cases — thin metallic foils below 0.3mm thickness and composite objects with metal inserts constituting less than 15% of total volume — produced inconsistent proximity sensor readings, pointing to a need for higher-sensitivity sensors or dual-axis sensing in future iterations.</p>
+    <p><strong>Actuator timing:</strong> Pneumatic cylinders extended fully and retracted completely between consecutive objects even at the highest tested belt speed, leaving a comfortable clearance margin before the next object reached the divert point. No missed deflections were recorded due to timing issues during any test run.</p>
+    <p><strong>Fault response:</strong> All three fault scenarios were handled cleanly and safely. Emergency stop activation cut motor power within one scan cycle (measured at under 8ms). HMI alarm banners appeared within the display update interval (under 100ms). Sensor disconnection generated a distinct fault code rather than causing a silent misclassification — a critical safety property for any automated material handling system.</p>
+    <p><strong>HMI value:</strong> The live I/O display proved particularly valuable during testing: it allowed immediate identification of root causes whenever a test produced an unexpected result, reducing fault diagnosis time considerably compared to monitoring physical hardware indicators alone. Operators unfamiliar with the system were able to understand its current state within minutes of their first interaction with the HMI.</p>
+  </div>
+</div>
+
+<!-- ADVANTAGES AND LIMITATIONS -->
+<div class="section-rule"><hr/><span>09 — Advantages &amp; Limitations</span><hr/></div>
+<div class="container">
+  <p class="sec-title">System Evaluation</p>
+  <p class="sec-sub">Honest assessment of strengths and current constraints</p>
+  <div class="two-col">
+    <div class="adv-box">
+      <div class="box-title">✅ Advantages</div>
+      <ul class="box-list">
+        <li>Consistent 96% classification accuracy that does not degrade with operator fatigue or shift length</li>
+        <li>Throughput that scales with belt speed rather than being limited by human reaction time</li>
+        <li>Continuous unattended operation across multiple shifts without performance degradation</li>
+        <li>Real-time fault detection with descriptive alarm messages on the HMI — no diagnostic tools required</li>
+        <li>Emergency stop response within a single PLC scan cycle, typically under 10 milliseconds</li>
+        <li>Safe separation of personnel from the active sort zone, reducing workplace injury risk</li>
+        <li>Modular architecture accommodates additional sort categories with sensor additions and minor logic changes</li>
+        <li>Standard PLC communication interfaces support future IoT and Industry 4.0 connectivity</li>
+        <li>Reduced labour costs and elimination of human classification errors in continuous production</li>
+        <li>HMI provides full system visibility to non-technical operators without PLC programming knowledge</li>
+        <li>Fault history logging supports root-cause analysis and predictive maintenance planning</li>
+        <li>Laboratory-validated performance across a wide range of metallic and non-metallic test objects</li>
+      </ul>
+    </div>
+    <div class="lim-box">
+      <div class="box-title">⚠️ Limitations</div>
+      <ul class="box-list">
+        <li>Higher initial capital cost: PLC hardware, HMI panel, pneumatic components, and sensor arrays represent a significant upfront investment compared to manual sorting</li>
+        <li>Maintenance expertise required: resolving faults requires technicians trained in both pneumatic systems and PLC control logic — a skill set not universally available</li>
+        <li>Two-parameter sorting only: the present design classifies by material type (metallic/non-metallic); colour, size, and weight sorting require additional sensors and expanded control logic</li>
+        <li>Borderline material sensitivity: thin metallic foils and composite objects with low metal content produce inconsistent proximity sensor readings requiring more sensitive detection hardware</li>
+        <li>Object geometry constraints: the divert mechanism is optimised for a defined size and weight range; significantly larger or heavier objects require stronger actuators and mechanical modifications</li>
+        <li>Pneumatic system dependency: compressed air supply must be maintained at the correct pressure for reliable cylinder extension and retraction — pressure fluctuations can cause sorting errors</li>
+        <li>Continuous power requirement: any power interruption halts the system; an uninterruptible power supply (UPS) would be needed for mission-critical applications</li>
+        <li>Sensor alignment sensitivity: performance depends on precise sensor positioning and regular calibration; mechanical vibration over time can shift sensor alignment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FUTURE SCOPE -->
+<div class="section-rule"><hr/><span>10 — Future Scope</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Planned Enhancements</p>
+  <p class="sec-sub">Extensions toward full Industry 4.0 integration and expanded capability</p>
+  <div class="sec-body">
+    <p>The modular architecture of the present system was designed explicitly to support future enhancement without requiring wholesale redesign. The PLC's unused I/O capacity, the HMI's available screen real estate, and the conveyor's mechanical mounting points all provide headroom for the additions described below. Each enhancement area represents a logical next step that builds directly on the validated foundation established in this project.</p>
+  </div>
+  <table class="future-table">
+    <thead>
+      <tr><th>Enhancement Area</th><th>Description &amp; Implementation Path</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Machine Vision</td>
+        <td>A camera-based vision system mounted above the conveyor can identify objects by shape, colour, surface texture, and defect presence — capabilities far beyond what proximity sensing alone can achieve. Integration with the existing PLC is straightforward via digital I/O or industrial Ethernet communication. Vision-based classification would enable quality inspection (defect detection, dimension verification) in addition to material sorting, making the system suitable for pharmaceutical packaging lines and precision manufacturing applications.</td>
+      </tr>
+      <tr>
+        <td>IoT Connectivity &amp; Remote Monitoring</td>
+        <td>The Siemens S7 PLC supports standard industrial communication protocols (PROFINET, Modbus TCP, OPC-UA) that can connect to cloud platforms through an edge gateway device. This would enable remote monitoring of production data, system performance, and alarm events from any location via web dashboard or mobile application. Supervisors could receive push notifications for critical alarms and view shift production reports without being physically present at the plant.</td>
+      </tr>
+      <tr>
+        <td>Predictive Maintenance</td>
+        <td>The HMI already logs sensor activation counts and system runtime. Extending this logging to capture motor current draw, pneumatic pressure readings, and actuator cycle counts would provide the data needed to train machine learning models for predictive maintenance. These models could identify the early signatures of bearing wear, solenoid degradation, or sensor drift — allowing maintenance to be scheduled proactively before failures cause unplanned downtime.</td>
+      </tr>
+      <tr>
+        <td>Expanded Sort Categories</td>
+        <td>Adding weight sensors (load cells under the conveyor), colour cameras, and laser dimension gauges would allow objects to be classified across multiple parameters simultaneously. This level of multi-parameter sorting is required for pharmaceutical tablet inspection (size, colour, shape), food grading (weight, colour, surface blemishes), and recycling facilities (material type, size, contamination). The existing PLC has sufficient I/O capacity and processing power to handle the expanded sensor suite with program additions only.</td>
+      </tr>
+      <tr>
+        <td>Robotic Integration</td>
+        <td>Collaborative robot arms can be integrated at the end of the conveyor for fragile, irregularly shaped, or high-value objects where pneumatic diverters would cause damage or misalignment. The robot arm receives classification data from the PLC via digital handshake signals and places each object precisely into the correct bin or fixture. This is particularly relevant for electronics assembly, medical device manufacturing, and luxury goods packaging where careful handling is as important as accurate classification.</td>
+      </tr>
+      <tr>
+        <td>Digital Twin Integration</td>
+        <td>A software digital twin of the physical sorting system can be built using the logged operational data. The twin allows new sort programs and parameter changes to be simulated and validated before deployment on the physical system, reducing commissioning time and the risk of introducing errors into a running production line. Over time, the twin can be updated to reflect actual system wear, providing increasingly accurate predictions of physical system behaviour.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CONCLUSION -->
+<div class="section-rule"><hr/><span>11 — Conclusion</span><hr/></div>
+<div class="container">
+  <p class="sec-title">Summary &amp; Impact</p>
+  <div class="sec-body">
+    <p>This project has presented, built, and validated a PLC-based intelligent sorting system that integrates conveyor automation, multi-sensor detection, pneumatic actuation, and HMI monitoring in a single, coherent control architecture. The design directly addresses the core limitations of manual sorting — classification inconsistency, speed constraints, operator fatigue, and limited supervisory visibility — by placing decision-making in the deterministic, tireless hands of the PLC and presenting the results clearly through the HMI.</p>
+    <p>Laboratory testing validated the approach across a representative range of object types and simulated fault conditions. The system achieved 96% sorting accuracy compared to 78% for manual methods, maintained consistent performance throughout extended test runs, and responded safely and correctly to every fault scenario tested. The HMI proved its value not just as an operator convenience but as a genuine diagnostic tool that accelerated fault identification during development — a benefit that will compound over the system's operational lifetime.</p>
+    <p>The 18-percentage-point accuracy improvement over manual sorting translates directly into fewer misclassified products, lower rework costs, and reduced customer returns. The continuous operation capability eliminates the throughput ceiling imposed by human reaction times and shift fatigue, while the removal of personnel from the active sort zone improves workplace safety. Together, these improvements represent a compelling case for automation that applies across manufacturing, logistics, food processing, pharmaceutical handling, and waste recycling sectors.</p>
+    <p>Looking ahead, the modular architecture positions the system well for integration with vision-based classification, IoT monitoring platforms, predictive maintenance algorithms, and robotic handling systems. The core architecture — sensor inputs driving PLC logic that commands actuators, with the whole sequence visible through an HMI — is robust and flexible enough to serve as the foundation for increasingly sophisticated industrial sorting applications fully aligned with Industry 4.0 strategies.</p>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="section-rule"><hr/><span>Team</span><hr/></div>
+<div class="container">
+  <p class="sec-sub" style="margin-top:28px;">Department of Automation &amp; Robotics Engineering · KLE Technological University</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">AW</div>
+      <div>
+        <div class="team-name">Anup Wadekar</div>
+        <div class="team-usn">01FE24BAR008</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">TS</div>
+      <div>
+        <div class="team-name">T Sanjana</div>
+        <div class="team-usn">01FE24BAR019</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">GR</div>
+      <div>
+        <div class="team-name">G Rohit</div>
+        <div class="team-usn">01FE24BAR005</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">MP</div>
+      <div>
+        <div class="team-name">Mohan Patil</div>
+        <div class="team-usn">01FE24BAR007</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AD</div>
+      <div>
+        <div class="team-name">Adhiti D Bellary</div>
+        <div class="team-usn">01FE24BAR025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCES -->
+<div class="section-rule"><hr/><span>References</span><hr/></div>
+<div class="container" style="padding-bottom:60px;">
+  <div class="ref-list">
+    <div class="ref-item"><span>[1]</span>L. Shingvi et al., "Sorting Machine Using PLC," TIJER, vol. 10, issue 10, 2023.</div>
+    <div class="ref-item"><span>[2]</span>Y. V. Aruna and Beena S., "Automatic Conveyor System with In-Process Sorting Mechanism using PLC and HMI System," IJERA, vol. 5, issue 11, 2015.</div>
+    <div class="ref-item"><span>[3]</span>"Automatic Sorting Machine Using PLC and HMI Technique," International Journal on Recent and Innovation Trends in Computing and Communication (IJRITCC).</div>
+    <div class="ref-item"><span>[4]</span>"Development of Automatic Sorting Conveyor Belt Using PLC," SSRN Electronic Journal.</div>
+    <div class="ref-item"><span>[5]</span>M. Jamaludin et al., "Model Design and Simulation of Automatic Sorting Machine Using Proximity Sensor," Procedia Manufacturing.</div>
+    <div class="ref-item"><span>[6]</span>"HMI-Based Metal and Non-Metal Sorting System," JTEIN Journal.</div>
+    <div class="ref-item"><span>[7]</span>"Implementation of PLC Based Automatic Sorting System," Austenit Journal.</div>
+    <div class="ref-item"><span>[8]</span>J. Lee, B. Bagheri, and H. Kao, "A Cyber-Physical Systems Architecture for Industry 4.0-Based Manufacturing Systems," Manufacturing Letters, 2015.</div>
+    <div class="ref-item"><span>[9]</span>Y. Lu, "Industry 4.0: A Survey on Technologies, Applications and Open Research Issues," Journal of Industrial Information Integration, 2017.</div>
+    <div class="ref-item"><span>[10]</span>F. Tao and M. Zhang, "Digital Twin Driven Smart Manufacturing," IEEE Access, 2019.</div>
+    <div class="ref-item"><span>[11]</span>A. Kusiak, "Smart Manufacturing," International Journal of Production Research.</div>
+    <div class="ref-item"><span>[12]</span>L. Da Xu, W. He, and S. Li, "Internet of Things in Industries," IEEE Transactions on Industrial Informatics.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>KLE Technological University</strong> &nbsp;·&nbsp; Department of Automation &amp; Robotics Engineering<br/>
+  PLC-Based Intelligent Industrial Sorting System &nbsp;·&nbsp; Academic Year 2024–25<br/>
+  <span style="font-size:12px; margin-top:8px; display:block;">Colour Sorting Project · 01FE24BAR008 · 01FE24BAR019 · 01FE24BAR005 · 01FE24BAR007 · 01FE24BAR025</span>
+</footer>
+
+</body>
+</html>
